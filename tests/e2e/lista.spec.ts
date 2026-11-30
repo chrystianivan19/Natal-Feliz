@@ -86,6 +86,6 @@ test.describe("lista de cartinhas", () => {
     await page.goto("/cartinhas");
     const alts = await visiveis(page).locator("img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("alt") ?? ""));
     expect(alts.length).toBe(lista.length);
-    for (const alt of alts) expect(alt).toMatch(/^Cartinha C\d{3,4}, criança de \d+ anos?$/);
+    for (const alt of alts) expect(alt).toMatch(/^Cartinha [A-Z]\d{3,4},criança de \d+ anos?$/);
   });
 });

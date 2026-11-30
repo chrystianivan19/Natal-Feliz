@@ -1,4 +1,5 @@
 import type { Genero } from "@/lib/cartinhas/filtrar";
+import { CODIGO_CARTINHA } from "@/lib/cartinhas/codigo";
 
 export type LinhaCartinha = {
   linha: number;
@@ -63,7 +64,7 @@ export function lerCsvCartinhas(bruto: string): { linhas: LinhaCartinha[]; erros
 
     const motivos: string[] = [];
     const codigo = v("codigo").toUpperCase();
-    if (!/^C\d{3,4}$/.test(codigo)) motivos.push(`Código inválido: ${v("codigo") || "(vazio)"}`);
+    if (!CODIGO_CARTINHA.test(codigo)) motivos.push(`Código inválido: ${v("codigo") || "(vazio)"}`);
     const nome = v("primeiro_nome");
     if (!nome) motivos.push("Nome vazio");
     const idade = Number(v("idade"));

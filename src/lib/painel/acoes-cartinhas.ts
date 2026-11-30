@@ -4,6 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { exigirVoluntario } from "./sessao";
 import type { LinhaCartinha } from "@/lib/importacao/csv";
+import { CODIGO_CARTINHA } from "@/lib/cartinhas/codigo";
 
 export type EstadoForm = { erro?: string };
 
@@ -15,7 +16,7 @@ export async function salvarCartinha(_anterior: EstadoForm, f: FormData): Promis
   const codigo = texto(f, "codigo").toUpperCase();
   const idade = Number(texto(f, "idade"));
   const genero = texto(f, "genero");
-  if (!/^C\d{3,4}$/.test(codigo)) return { erro: "Código no formato C001." };
+  if (!CODIGO_CARTINHA.test(codigo)) return { erro: "Código no formato C001 (ou B001 para projeto parceiro)." };
   if (!texto(f, "primeiro_nome")) return { erro: "Escreva o primeiro nome." };
   if (!Number.isInteger(idade) || idade < 0 || idade > 17) return { erro: "Idade entre 0 e 17." };
   if (genero !== "menino" && genero !== "menina") return { erro: "Escolha menino ou menina." };

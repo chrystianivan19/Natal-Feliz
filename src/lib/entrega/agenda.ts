@@ -1,4 +1,5 @@
 import { normalizarWhatsapp } from "@/lib/adocao/normalizar";
+import { CODIGO_CARTINHA } from "@/lib/cartinhas/codigo";
 
 /** Início de cada faixa de uma hora: 09:00–10:00 até 20:00–21:00. */
 export const HORAS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] as const;
@@ -72,7 +73,7 @@ export function validarReserva(
   const dia = s("dia");
   const hora = Number(s("hora"));
   const erros: Partial<Record<CampoReserva, string>> = {};
-  if (!/^C\d{3,4}$/.test(codigo)) erros.codigo = "Escreva o código da cartinha, como C002.";
+  if (!CODIGO_CARTINHA.test(codigo)) erros.codigo = "Escreva o código da cartinha, como C002.";
   if (!whatsapp) erros.whatsapp = "Use o WhatsApp que você informou ao adotar.";
   if (!/^[0-9a-f-]{36}$/i.test(ponto)) erros.ponto = "Escolha um ponto de entrega.";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) erros.dia = "Escolha o dia.";

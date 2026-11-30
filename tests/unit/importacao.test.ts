@@ -36,6 +36,11 @@ describe("lerCsvCartinhas", () => {
     expect(r.linhas.every((l) => l.feitaComIa === false)).toBe(true);
   });
 
+  test("aceita código de projeto parceiro com outra letra (B001)", () => {
+    const csv = "codigo;primeiro_nome;idade;genero;pedido\nb001;Lia;5;Menina;Urso\n";
+    expect(lerCsvCartinhas(csv).linhas[0]).toMatchObject({ codigo: "B001" });
+  });
+
   test("cabeçalho sem colunas obrigatórias dá erro na linha 1", () => {
     const r2 = lerCsvCartinhas("nome;idade\nAna;7\n");
     expect(r2.linhas).toHaveLength(0);

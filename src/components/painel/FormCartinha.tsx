@@ -4,6 +4,7 @@ import { useActionState, useRef, useState } from "react";
 import { salvarCartinha, type EstadoForm } from "@/lib/painel/acoes-cartinhas";
 import { enviarFoto } from "@/lib/imagem/comprimir";
 import { createBrowserClient } from "@/lib/supabase/browser";
+import { CODIGO_CARTINHA } from "@/lib/cartinhas/codigo";
 
 export type ValoresCartinha = {
   codigo: string;
@@ -32,7 +33,7 @@ export function FormCartinha({ valores, editando }: { valores: ValoresCartinha; 
     const arquivo = foto.current?.files?.[0];
     if (arquivo) {
       const codigo = String(form.get("codigo") ?? "").trim().toUpperCase();
-      if (!/^C\d{3,4}$/.test(codigo)) {
+      if (!CODIGO_CARTINHA.test(codigo)) {
         setErroFoto("Preencha o código antes de enviar a foto.");
         return;
       }
