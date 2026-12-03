@@ -8,7 +8,9 @@ const nextConfig: NextConfig = {
     return [{ source: "/painel/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // A cota grátis de otimização da Vercel acabou (erro 402) e as fotos sumiam.
+    // Elas já são salvas comprimidas em WebP, então vão direto do Supabase.
+    unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "davmxcpeembyirdpnkch.supabase.co", pathname: "/storage/v1/object/public/**" }],
   },
   partialPrefetching: true,
