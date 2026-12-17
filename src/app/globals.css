@@ -151,6 +151,76 @@ h1, h2, h3, .manuscrita {
 
 }
 
+/* ---------- Mascote: cartinha viva ---------- */
+@layer components {
+.mascote { bottom: calc(var(--altura-menu) + env(safe-area-inset-bottom) + 0.5rem); animation: mascote-entra 500ms var(--ease-suave) both; }
+/* Na página da carta, o celular tem o "Quero apadrinhar" fixo logo acima do menu. */
+@media (max-width: 767px) {
+  .mascote-na-carta { bottom: calc(var(--altura-menu) + env(safe-area-inset-bottom) + 5rem); }
+}
+.mascote-balao { animation: mascote-fala 260ms var(--ease-suave) both; }
+.mascote-balao::after {
+  content: "";
+  position: absolute;
+  right: 28px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  rotate: 45deg;
+  background: #fff;
+  border-right: 1px solid rgb(176 141 60 / 0.4);
+  border-bottom: 1px solid rgb(176 141 60 / 0.4);
+}
+@media (min-width: 768px) {
+  .mascote-balao::after { right: auto; left: 42px; }
+}
+.mascote-pulo { animation: mascote-pula 620ms var(--ease-suave); transform-origin: 50% 100%; }
+.mascote-particula {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  font-size: 1.1rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: mascote-voa 1200ms ease-out both;
+}
+
+.cartinha-viva { overflow: visible; }
+.cartinha-viva g, .cartinha-viva path, .cartinha-viva circle { transform-box: view-box; }
+.cv-corpo { transform-origin: 60px 120px; animation: cv-respira 3.4s ease-in-out infinite; }
+.cv-braco-dir { transform-origin: 101px 80px; animation: cv-acena 5.5s ease-in-out infinite; }
+.cv-pompom { transform-origin: 84px 26px; animation: cv-balanca 3.4s ease-in-out infinite; }
+.cv-olhos { transform-origin: 60px 82px; animation: cv-pisca 4.6s linear infinite; }
+.cv-pupilas { transform: translate(var(--olho-x, 0), var(--olho-y, 0)); transition: transform 90ms linear; }
+.cv-olhos-felizes { display: none; }
+.cartinha-feliz .cv-olhos { display: none; }
+.cartinha-feliz .cv-olhos-felizes { display: inline; }
+.cartinha-feliz .cv-corpo { animation: cv-festa 700ms ease-in-out infinite; }
+.cartinha-feliz .cv-braco-dir { animation-duration: 1.4s; }
+}
+
+@keyframes mascote-entra { from { opacity: 0; transform: translateY(40px); } }
+@keyframes mascote-fala { from { opacity: 0; transform: translateY(8px) scale(0.94); } }
+@keyframes mascote-pula {
+  0% { transform: scale(1.08, 0.88); }
+  40% { transform: translateY(-22px) scale(0.95, 1.06); }
+  75% { transform: translateY(0) scale(1.06, 0.92); }
+}
+@keyframes mascote-voa {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+  70% { opacity: 1; }
+  to { opacity: 0; transform: translate(calc(-50% + var(--px)), var(--py)) rotate(var(--pg)) scale(1.1); }
+}
+@keyframes cv-respira { 50% { transform: scale(1.015, 0.975); } }
+@keyframes cv-festa { 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes cv-acena {
+  0%, 70%, 100% { transform: rotate(0); }
+  76%, 88% { transform: rotate(16deg); }
+  82%, 94% { transform: rotate(-10deg); }
+}
+@keyframes cv-balanca { 50% { transform: rotate(8deg); } }
+@keyframes cv-pisca { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

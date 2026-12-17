@@ -1,10 +1,10 @@
-import { Envelope } from "@/components/papel/Envelope";
+import { CartinhaViva } from "@/components/mascote/CartinhaViva";
 import type { PontoEntrega } from "@/lib/dados/conteudo";
 
 export function Confirmacao({ codigo, pontos }: { codigo: string; pontos: PontoEntrega[] }) {
   return (
     <div data-testid="confirmacao" className="flex flex-col gap-4">
-      <Envelope className="mx-auto w-28" />
+      <CartinhaViva feliz className="mx-auto w-28" />
       <h2 className="text-center text-4xl">A cartinha é sua</h2>
       <p>
         Obrigado! A cartinha <strong>{codigo}</strong> agora está apadrinhada por você. Mandamos estas instruções para o
