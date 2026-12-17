@@ -38,7 +38,13 @@ export default async function PaginaCartinha({ params }: Props) {
   if (!c) notFound();
 
   return (
-    <div className="flex flex-col gap-5 pt-6 pb-24 md:grid md:grid-cols-[minmax(0,480px)_1fr] md:items-start md:gap-10 md:pt-12 md:pb-0">
+    <div
+      data-codigo={c.codigo}
+      data-nome={c.primeiroNome}
+      data-pedido={c.pedido}
+      data-status={c.status}
+      className="flex flex-col gap-5 pt-6 pb-24 md:grid md:grid-cols-[minmax(0,480px)_1fr] md:items-start md:gap-10 md:pt-12 md:pb-0"
+    >
       <Link href="/cartinhas" className="inline-flex min-h-11 items-center text-sm font-semibold text-tinta-suave underline underline-offset-4 md:col-span-2">
         ← Todas as cartinhas
       </Link>
@@ -78,7 +84,7 @@ export default async function PaginaCartinha({ params }: Props) {
         </CardVidro>
 
         {/* Sempre montado: depois da adoção a página re-renderiza como "pendente" e a confirmação precisa continuar aberta. */}
-        <FormAdocao codigo={c.codigo} pontos={pontos} disponivel={c.status === "disponivel"} />
+        <FormAdocao codigo={c.codigo} nome={c.primeiroNome} pontos={pontos} disponivel={c.status === "disponivel"} />
         {c.status === "pendente" && (
           <p className="rounded-xl border border-dashed border-dourado bg-papel p-4 font-semibold text-dourado-escuro">
             Aguardando confirmação. Alguém já pediu esta cartinha.

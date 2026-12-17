@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useRef } from "react";
 import { adotar, type EstadoAdocao } from "@/lib/adocao/acoes";
 import type { PontoEntrega } from "@/lib/dados/conteudo";
+import { EVENTO_OBRIGADA } from "@/lib/mascote-falas";
 import { Confirmacao } from "./Confirmacao";
 
 const MSG = {
@@ -37,7 +38,7 @@ function Campo(props: {
 }
 
 /** Botão fixo "Quero apadrinhar" + formulário em painel deslizante (bottom sheet). */
-export function FormAdocao({ codigo, pontos, disponivel }: { codigo: string; pontos: PontoEntrega[]; disponivel: boolean }) {
+export function FormAdocao({ codigo, nome, pontos, disponivel }: { codigo: string; nome: string; pontos: PontoEntrega[]; disponivel: boolean }) {
   const painel = useRef<HTMLDialogElement>(null);
   const [estado, acao, enviando] = useActionState<EstadoAdocao, FormData>(adotar.bind(null, codigo), { resultado: "inicial" });
   const erros = estado.resultado === "invalido" ? estado.erros : {};
@@ -60,6 +61,9 @@ export function FormAdocao({ codigo, pontos, disponivel }: { codigo: string; pon
 
       <dialog
         ref={painel}
+        onClose={() => {
+          if (estado.resultado === "ok") window.dispatchEvent(new CustomEvent(EVENTO_OBRIGADA, { detail: nome }));
+        }}
         aria-label={`Apadrinhar a cartinha ${codigo}`}
         className="mx-auto mt-auto mb-0 max-h-[92dvh] w-full max-w-lg rounded-t-3xl bg-papel p-0 text-tinta backdrop:bg-tinta/60 md:my-auto md:rounded-3xl"
       >
@@ -72,7 +76,7 @@ export function FormAdocao({ codigo, pontos, disponivel }: { codigo: string; pon
           </div>
 
           {estado.resultado === "ok" ? (
-            <Confirmacao codigo={codigo} pontos={pontos} />
+            <Confirmacao codigo={codigo} nome={nome} pontos={pontos} />
           ) : estado.resultado === "indisponivel" ? (
             <div className="flex flex-col gap-3">
               <p role="alert">{MSG.indisponivel}</p>

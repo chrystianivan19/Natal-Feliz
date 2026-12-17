@@ -153,27 +153,6 @@ h1, h2, h3, .manuscrita {
 
 /* ---------- Mascote: cartinha viva ---------- */
 @layer components {
-.mascote { bottom: calc(var(--altura-menu) + env(safe-area-inset-bottom) + 0.5rem); animation: mascote-entra 500ms var(--ease-suave) both; }
-/* Na página da carta, o celular tem o "Quero apadrinhar" fixo logo acima do menu. */
-@media (max-width: 767px) {
-  .mascote-na-carta { bottom: calc(var(--altura-menu) + env(safe-area-inset-bottom) + 5rem); }
-}
-.mascote-balao { animation: mascote-fala 260ms var(--ease-suave) both; }
-.mascote-balao::after {
-  content: "";
-  position: absolute;
-  right: 28px;
-  bottom: -7px;
-  width: 12px;
-  height: 12px;
-  rotate: 45deg;
-  background: #fff;
-  border-right: 1px solid rgb(176 141 60 / 0.4);
-  border-bottom: 1px solid rgb(176 141 60 / 0.4);
-}
-@media (min-width: 768px) {
-  .mascote-balao::after { right: auto; left: 42px; }
-}
 .mascote-pulo { animation: mascote-pula 620ms var(--ease-suave); transform-origin: 50% 100%; }
 .mascote-particula {
   position: absolute;
@@ -197,8 +176,61 @@ h1, h2, h3, .manuscrita {
 .cartinha-feliz .cv-olhos-felizes { display: inline; }
 .cartinha-feliz .cv-corpo { animation: cv-festa 700ms ease-in-out infinite; }
 .cartinha-feliz .cv-braco-dir { animation-duration: 1.4s; }
+
+.mascote { bottom: calc(var(--altura-menu) + env(safe-area-inset-bottom) + 0.5rem); will-change: transform; }
+/* Na página da carta, o celular tem o "Quero apadrinhar" fixo logo acima do menu. */
+@media (max-width: 767px) {
+  .mascote-na-carta { bottom: calc(var(--altura-menu) + env(safe-area-inset-bottom) + 5rem); }
+}
+.mascote-botao {
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: mascote-entra 500ms var(--ease-suave) both;
+}
+.mascote-segurada .mascote-botao { cursor: grabbing; }
+.mascote-giro { display: block; rotate: var(--giro, 0deg); transition: translate 420ms var(--ease-suave); }
+.mascote-balao { animation: mascote-fala 260ms var(--ease-suave) both; }
+.mascote-balao::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--bico, 50%) - 6px);
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  rotate: 45deg;
+  background: #fff;
+  border-right: 1px solid rgb(176 141 60 / 0.4);
+  border-bottom: 1px solid rgb(176 141 60 / 0.4);
 }
 
+/* Perninhas: andando, pendurada ou voando */
+.cv-perna-esq { transform-origin: 47px 108px; }
+.cv-perna-dir { transform-origin: 73px 108px; }
+.mascote-andando .cv-perna-esq { animation: cv-passo 320ms ease-in-out infinite alternate; }
+.mascote-andando .cv-perna-dir { animation: cv-passo 320ms ease-in-out infinite alternate-reverse; }
+.mascote-andando .cv-corpo { animation: cv-gingado 320ms ease-in-out infinite alternate; }
+:is(.mascote-segurada, .mascote-voando) .cv-perna-esq { animation: cv-passo 170ms ease-in-out infinite alternate; }
+:is(.mascote-segurada, .mascote-voando) .cv-perna-dir { animation: cv-passo 170ms ease-in-out infinite alternate-reverse; }
+:is(.mascote-segurada, .mascote-voando, .mascote-rena, .mascote-pousou) .cv-sombra { opacity: 0; }
+
+/* Rena: a sela (40% do desenho) fica no meio da cartinha */
+:is(.mascote-rena, .mascote-pousou) .mascote-giro { translate: 0 -58%; }
+.mascote-rena-desenho { position: absolute; bottom: 0; left: -26%; width: 190%; max-width: none; pointer-events: none; }
+.mascote-rena-embora { animation: rena-embora 1100ms ease-in both; }
+.rena-patas-a, .rena-patas-b { transform-box: view-box; transform-origin: 60px 84px; }
+:is(.mascote-rena, .mascote-embora) .rena-patas-a { animation: rena-galopa 260ms ease-in-out infinite alternate; }
+:is(.mascote-rena, .mascote-embora) .rena-patas-b { animation: rena-galopa 260ms ease-in-out infinite alternate-reverse; }
+.rena-nariz { animation: rena-brilha 700ms ease-in-out infinite alternate; }
+}
+
+@keyframes cv-passo { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+@keyframes cv-gingado { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes rena-galopa { from { transform: skewX(-13deg); } to { transform: skewX(13deg); } }
+@keyframes rena-brilha { to { filter: drop-shadow(0 0 4px var(--color-vermelho)); } }
+@keyframes rena-embora { to { translate: calc(var(--direcao) * 120vw) 0; } }
 @keyframes mascote-entra { from { opacity: 0; transform: translateY(40px); } }
 @keyframes mascote-fala { from { opacity: 0; transform: translateY(8px) scale(0.94); } }
 @keyframes mascote-pula {

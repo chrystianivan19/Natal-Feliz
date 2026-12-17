@@ -10,8 +10,14 @@ export function CartinhaViva({ className = "", feliz = false, ref }: { className
       <ellipse className="cv-sombra" cx="60" cy="127" rx="30" ry="3.5" fill="var(--color-tinta)" opacity="0.14" />
       <g className="cv-corpo">
         {/* pernas e botas */}
-        <path d="M47 108v11M73 108v11" stroke="var(--color-tinta)" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M38 124q0-6 7-6h4v6zM82 124q0-6-7-6h-4v6z" fill="var(--color-tinta)" />
+        <g className="cv-perna-esq">
+          <path d="M47 108v11" stroke="var(--color-tinta)" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M38 124q0-6 7-6h4v6z" fill="var(--color-tinta)" />
+        </g>
+        <g className="cv-perna-dir">
+          <path d="M73 108v11" stroke="var(--color-tinta)" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M82 124q0-6-7-6h-4v6z" fill="var(--color-tinta)" />
+        </g>
         {/* braços */}
         <g className="cv-braco-esq">
           <path d="M19 82Q8 86 8 96" fill="none" stroke="var(--color-tinta)" strokeWidth="3.5" strokeLinecap="round" />

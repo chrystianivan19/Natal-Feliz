@@ -11,7 +11,7 @@ export function altCartinha(c: Pick<CartinhaPublica, "codigo" | "idade">) {
 export function CardCartinha({ c, prioridade = false }: { c: CartinhaPublica; prioridade?: boolean }) {
   const indisponivel = c.status !== "disponivel";
   return (
-    <li data-testid="card-cartinha" data-codigo={c.codigo}>
+    <li data-testid="card-cartinha" data-codigo={c.codigo} data-nome={c.primeiroNome} data-pedido={c.pedido} data-status={c.status}>
       <Link
         href={`/cartinhas/${c.codigo}`}
         aria-label={`Ler a cartinha de ${c.primeiroNome}, ${c.idade} anos${c.status === "apadrinhada" ? ", já apadrinhada" : c.status === "pendente" ? ", aguardando confirmação" : ""}${c.feitaComIa ? ", imagem refeita com IA" : ""}`}
