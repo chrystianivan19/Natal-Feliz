@@ -85,7 +85,8 @@ export function Mascote({ faltam }: { faltam: number }) {
   const [particulas, setParticulas] = useState<Particula[]>([]);
   // O player avisa o estado da música; a mascote pode montar depois dele.
   const [musica, setMusica] = useState<EstadoMusica | null>(() => (typeof window === "undefined" ? null : estadoDaMusica()));
-  const cantando = musica === "tocando";
+  // Sem som ela dança do mesmo jeito, chamando a pessoa para tocar na tela.
+  const cantando = musica === "tocando" || musica === "muda";
 
   const caixa = useRef<HTMLDivElement>(null);
   const desenho = useRef<SVGSVGElement>(null);
@@ -319,7 +320,7 @@ export function Mascote({ faltam }: { faltam: number }) {
     const trilha = musicaDaPagina();
     if (trilha && musica && falouDaMusica.current !== caminho) {
       falouDaMusica.current = caminho;
-      dizer({ texto: cantando ? sortear(trilha.cantando) : trilha.convite });
+      dizer({ texto: musica === "tocando" ? sortear(trilha.cantando) : trilha.convite });
       return;
     }
     const recente = Date.now() - ultimoComentario.current < INTERVALO_COMENTARIOS;

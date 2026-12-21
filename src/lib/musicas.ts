@@ -6,13 +6,13 @@ export const MUSICAS: Record<string, Musica> = {
     youtube: "DyQ3McP4Two", // clipe oficial, canal Ana Castela
     titulo: "Boiadeira",
     artista: "Ana Castela",
-    convite: "Aperta o play que eu canto junto! 🤠🎵",
+    convite: "Toca na tela que eu canto junto! 🤠🔊",
     cantando: ["Ê, boiadeira! 🤠🎶", "Essa é pra Isabela! 💃", "Quem adota a cartinha dela? 🎵"],
   },
 };
 
-/** "pronta": há música na página; "tocando"/"parada": estado do player. */
-export type EstadoMusica = "pronta" | "tocando" | "parada";
+/** "pronta": há música na página; "tocando", "muda" (tocando sem som) ou "parada": estado do player. */
+export type EstadoMusica = "pronta" | "tocando" | "muda" | "parada";
 export const EVENTO_MUSICA = "mascote-musica";
 
 let atual: EstadoMusica | null = null;
