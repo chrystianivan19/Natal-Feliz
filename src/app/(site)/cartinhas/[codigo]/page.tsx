@@ -9,6 +9,8 @@ import { AvisoIa } from "@/components/cartinhas/SeloIa";
 import { CardVidro } from "@/components/vidro/CardVidro";
 import { listarCartinhas, obterCartinha } from "@/lib/dados/cartinhas";
 import { listarPontos } from "@/lib/dados/conteudo";
+import { MUSICAS } from "@/lib/musicas";
+import { MusicaDaCartinha } from "@/components/cartinhas/MusicaDaCartinha";
 
 type Props = { params: Promise<{ codigo: string }> };
 
@@ -36,6 +38,7 @@ export default async function PaginaCartinha({ params }: Props) {
   const { codigo } = await params;
   const [c, pontos] = await Promise.all([obterCartinha(codigo), listarPontos()]);
   if (!c) notFound();
+  const musica = MUSICAS[c.codigo];
 
   return (
     <div
@@ -82,6 +85,7 @@ export default async function PaginaCartinha({ params }: Props) {
             )}
           </dl>
         </CardVidro>
+        {musica && <MusicaDaCartinha musica={musica} />}
 
         {/* Sempre montado: depois da adoção a página re-renderiza como "pendente" e a confirmação precisa continuar aberta. */}
         <FormAdocao codigo={c.codigo} nome={c.primeiroNome} pontos={pontos} disponivel={c.status === "disponivel"} />

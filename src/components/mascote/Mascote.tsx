@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { EVENTO_OBRIGADA, falaDaCarta, falaDeObrigada, falasDaMascote, type CartaNaTela, type Fala } from "@/lib/mascote-falas";
+import { EVENTO_MUSICA, MUSICAS, estadoDaMusica, type EstadoMusica, type Musica } from "@/lib/musicas";
 import { CartinhaViva } from "./CartinhaViva";
 import { Rena } from "./Rena";
 
@@ -53,6 +54,13 @@ function cartaNaTela(): CartaNaTela | null {
   return { codigo, nome, pedido, status };
 }
 
+/** A música da cartinha aberta, se ela tiver uma. */
+function musicaDaPagina(): Musica | undefined {
+  const codigo = window.location.pathname.match(/^\/cartinhas\/([^/]+)/)?.[1];
+  return codigo ? MUSICAS[decodeURIComponent(codigo).toUpperCase()] : undefined;
+}
+const sortear = (lista: string[]) => lista[Math.floor(Math.random() * lista.length)];
+
 function criarParticulas(): Particula[] {
   return Array.from({ length: 12 }, (_, i) => ({
     id: Date.now() + i,
@@ -75,6 +83,9 @@ export function Mascote({ faltam }: { faltam: number }) {
   const [feliz, setFeliz] = useState(false);
   const [pulo, setPulo] = useState(0);
   const [particulas, setParticulas] = useState<Particula[]>([]);
+  // O player avisa o estado da música; a mascote pode montar depois dele.
+  const [musica, setMusica] = useState<EstadoMusica | null>(() => (typeof window === "undefined" ? null : estadoDaMusica()));
+  const cantando = musica === "tocando";
 
   const caixa = useRef<HTMLDivElement>(null);
   const desenho = useRef<SVGSVGElement>(null);
@@ -87,6 +98,7 @@ export function Mascote({ faltam }: { faltam: number }) {
   const proxima = useRef(0);
   const comentadas = useRef(new Set<string>());
   const ultimoComentario = useRef(0);
+  const falouDaMusica = useRef("");
 
   function depois(ms: number, fn: () => void) {
     const t = setTimeout(() => { esperas.current.delete(t); fn(); }, ms);
@@ -304,19 +316,32 @@ export function Mascote({ faltam }: { faltam: number }) {
   });
   const aoPararDeRolar = useEffectEvent(() => {
     if (!visivel || modo !== "parada" || balao?.caminho === caminho || toque.current || document.querySelector("dialog[open]")) return;
+    const trilha = musicaDaPagina();
+    if (trilha && musica && falouDaMusica.current !== caminho) {
+      falouDaMusica.current = caminho;
+      dizer({ texto: cantando ? sortear(trilha.cantando) : trilha.convite });
+      return;
+    }
     const recente = Date.now() - ultimoComentario.current < INTERVALO_COMENTARIOS;
     if ((recente && !naCarta) || comentadas.current.size >= MAX_COMENTARIOS) return;
     const carta = cartaNaTela();
     if (carta && !comentadas.current.has(carta.codigo)) comentar(carta);
   });
   const passear = useEffectEvent(() => {
-    if (modo === "parada" && !balao && !toque.current && !document.hidden && !semMovimento()) andar();
+    if (!cantando && modo === "parada" && !balao && !toque.current && !document.hidden && !semMovimento()) andar();
   });
   const agradecer = useEffectEvent((nome: string) => {
     setFeliz(true);
     if (modo === "parada") dizer(falaDeObrigada(nome));
     soltarParticulas();
     depois(7000, () => setFeliz(false));
+  });
+  const ouvirMusica = useEffectEvent((estado: EstadoMusica | null) => {
+    setMusica(estado);
+    const trilha = musicaDaPagina();
+    if (estado !== "tocando" || !trilha || !visivel || modo !== "parada" || toque.current) return;
+    falouDaMusica.current = caminho;
+    dizer({ texto: sortear(trilha.cantando) });
   });
   const ajustar = useEffectEvent(() => {
     if (toque.current || !["parada", "andando"].includes(modo)) return;
@@ -337,6 +362,12 @@ export function Mascote({ faltam }: { faltam: number }) {
     const entrar = setTimeout(() => setVisivel(true), 700);
     const falar = setTimeout(() => apresentar(), 2600);
     return () => { clearTimeout(entrar); clearTimeout(falar); };
+  }, []);
+
+  useEffect(() => {
+    const ouvir = (e: Event) => ouvirMusica((e as CustomEvent<EstadoMusica | null>).detail);
+    window.addEventListener(EVENTO_MUSICA, ouvir);
+    return () => window.removeEventListener(EVENTO_MUSICA, ouvir);
   }, []);
 
   useLayoutEffect(() => {
@@ -427,7 +458,7 @@ export function Mascote({ faltam }: { faltam: number }) {
         ref={caixa}
         data-testid="mascote"
         data-modo={modo}
-        className={`mascote mascote-${modo} absolute left-0 w-[4.5rem] md:w-24 ${modo === "fora" ? "invisible" : ""} ${naCarta ? "mascote-na-carta" : ""}`}
+        className={`mascote mascote-${modo} absolute left-0 w-[4.5rem] md:w-24 ${modo === "fora" ? "invisible" : ""} ${naCarta ? "mascote-na-carta" : ""} ${cantando ? "mascote-cantando" : ""}`}
       >
         <div role="status" className="absolute bottom-full mb-2 w-60" style={{ left: balao?.desloca ?? 0 }}>
           {fala && balao && (
@@ -472,6 +503,13 @@ export function Mascote({ faltam }: { faltam: number }) {
               <CartinhaViva ref={desenho} feliz={feliz || modo === "rena"} className="block w-full" />
             </span>
           </span>
+          {cantando && (
+            <span aria-hidden className="mascote-notas">
+              <span>♪</span>
+              <span>♫</span>
+              <span>♬</span>
+            </span>
+          )}
           {comRena && <Rena direcao={direcao} indoEmbora={modo === "embora"} />}
           {particulas.map((p) => (
             <span

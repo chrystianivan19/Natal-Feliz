@@ -44,7 +44,7 @@ export function CartinhaViva({ className = "", feliz = false, ref }: { className
         <path className="cv-olhos-felizes" d="M37 84q7-9 14 0M69 84q7-9 14 0" fill="none" stroke="var(--color-tinta)" strokeWidth="3" strokeLinecap="round" />
         <circle cx="32" cy="94" r="4.5" fill="var(--color-vermelho)" opacity="0.22" />
         <circle cx="88" cy="94" r="4.5" fill="var(--color-vermelho)" opacity="0.22" />
-        <path d="M53 93q7 8 14 0z" fill="var(--color-vermelho)" stroke="var(--color-tinta)" strokeWidth="2" strokeLinejoin="round" />
+        <path className="cv-boca" d="M53 93q7 8 14 0z" fill="var(--color-vermelho)" stroke="var(--color-tinta)" strokeWidth="2" strokeLinejoin="round" />
         {/* gorro */}
         <path d="M31 42Q36 10 66 9Q88 9 97 30Q84 24 78 27Q86 34 89 42z" fill="var(--color-vermelho)" />
         <path d="M66 14Q76 16 78 27" fill="none" stroke="var(--color-vermelho-escuro)" strokeWidth="2" strokeLinecap="round" />
