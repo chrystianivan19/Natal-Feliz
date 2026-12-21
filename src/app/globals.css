@@ -210,7 +210,7 @@ h1, h2, h3, .manuscrita {
 }
 .mascote-segurada .mascote-botao { cursor: grabbing; }
 .mascote-giro { display: block; rotate: var(--giro, 0deg); transition: translate 420ms var(--ease-suave); }
-.mascote-balao { animation: mascote-fala 260ms var(--ease-suave) both; }
+.mascote-balao { z-index: 1; animation: mascote-fala 260ms var(--ease-suave) both; }
 .mascote-balao::after {
   content: "";
   position: absolute;
