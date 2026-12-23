@@ -15,8 +15,8 @@ const centauro = (produto: string, busca: string): Oferta => ({
   onde: "Lojas no Taguatinga Shopping, ParkShopping e Valparaíso (Shopping Sul). Escolha “Clica e Retira”",
 });
 
-const GAMA = "Retirada em até 2 horas: Gama Centro e Gama Industrial";
-const GAMA_INDUSTRIAL = "Retirada em até 2 horas: Gama Industrial (Quadra 1, Setor Leste Industrial)";
+const GAMA = "Retirada na loja: Gama Centro e Gama Industrial";
+const GAMA_INDUSTRIAL = "Retirada na loja: Gama Industrial (Quadra 1, Setor Leste Industrial)";
 
 const FEIRA: Oferta = {
   produto: "Bancas de brinquedos e eletrônicos",
@@ -31,11 +31,16 @@ const MINISO: Oferta = {
   onde: "JK Shopping, loja 250, Taguatinga Norte. Pergunte pelo squishy antes de ir",
 };
 const SQUISHY_STITCH = americanas("Squishy do Stitch ou da Angel", "boneco-squishy-de-apertar-stitch--angel", "R$ 14,99", GAMA_INDUSTRIAL);
-const MALETA_BIBLICA = americanas("Minha Maleta de Histórias Bíblicas", "livro-minha-maleta-de-historias-biblicas", "R$ 69,99", "Retirada em até 2 horas: Gama Industrial e Santa Maria Shopping");
+const MALETA_BIBLICA = americanas("Minha Maleta de Histórias Bíblicas", "livro-minha-maleta-de-historias-biblicas", "R$ 69,99", "Retirada na loja: Gama Industrial e Santa Maria Shopping");
 const DUMPLINGS: OndeComprar = {
   ofertas: [FEIRA, MINISO, SQUISHY_STITCH],
   dica: "O dumpling é um squishy em forma de bolinho, na cestinha. Pela internet ele só chega depois do dia 28, então o melhor é procurar em loja física. O do Stitch é parecido, caso não encontre.",
 };
+
+const BOMBOM = americanas("Caixa de bombom Lacta Favoritos", "caixa-de-bombons-variedades-chocolate-lacta-favoritos-250g-1608334931", "R$ 21,49", "Retirada na loja: Gama Centro, Gama Industrial, Novo Gama e Santa Maria Shopping");
+const FERRERO = americanas("Ferrero Rocher, 8 unidades", "bombom-ferrero-rocher-chocolate-ao-leite-8-unidades-100g-1695209723", "R$ 24,99", "Retirada na loja: Gama Centro, Gama Industrial, Novo Gama e Santa Maria Shopping");
+// Lei Distrital 5.180/2013: por isso não há loja indicada para arminha de gel.
+const DICA_GEL = "Antes de comprar a arminha de gel, fale com a equipe: a lei do DF proíbe vender e distribuir arma de brinquedo, inclusive as que disparam bolinhas. Podemos combinar juntos outro presente.";
 
 export const LOJAS: Record<string, OndeComprar> = {
   C117: {
@@ -44,9 +49,9 @@ export const LOJAS: Record<string, OndeComprar> = {
   },
   C118: {
     ofertas: [
-      americanas("Boneca Laila com 4 pets e roupas extras", "boneca-miniatura-laila-com-pets-sortida-brink-7350786103", "R$ 19,99", "Retirada em até 2 horas: Gama Industrial, Novo Gama e Santa Maria Shopping"),
+      americanas("Boneca Laila com 4 pets e roupas extras", "boneca-miniatura-laila-com-pets-sortida-brink-7350786103", "R$ 19,99", "Retirada na loja: Gama Industrial, Novo Gama e Santa Maria Shopping"),
       americanas("Bíblia Sagrada com harpa, capa dura", "biblia-arc-com-harpa-e-corinhos-capa-dura-jardim-1a-ed-6322801492", "R$ 39,99", GAMA_INDUSTRIAL),
-      americanas("Bíblia Thomas Nelson para crianças", "livro-biblia-thomas-nelson-para-criancas", "R$ 49,99", "Retirada em até 2 horas: Santa Maria Shopping e Shopping Sul (Valparaíso)"),
+      americanas("Bíblia Thomas Nelson para crianças", "livro-biblia-thomas-nelson-para-criancas", "R$ 49,99", "Retirada na loja: Santa Maria Shopping e Shopping Sul (Valparaíso)"),
     ],
     dica: "São dois presentes: a boneca com roupinhas e a Bíblia.",
   },
@@ -104,7 +109,7 @@ export const LOJAS: Record<string, OndeComprar> = {
     ofertas: [
       americanas("Gelatina para cachos Skala", "gelatina-capilar-skala-uva-550g", "R$ 19,99", GAMA_INDUSTRIAL),
       americanas("Ativador de cachos Salon Line", "ativador-de-cachos-sos-coco-300ml-salon-line-22145175", "R$ 21,99", GAMA_INDUSTRIAL),
-      americanas("Escova desembaraçadora", "escova-desembaracadora-unicornio-basic-", "R$ 4,98", "Retirada em até 2 horas: Santa Maria Shopping"),
+      americanas("Escova desembaraçadora", "escova-desembaracadora-unicornio-basic-", "R$ 4,98", "Retirada na loja: Santa Maria Shopping"),
     ],
     dica: "Monte o kit com pente largo, escovinha de baby hair, creme e gelatina. O pente e a escovinha você acha em perfumarias.",
   },
@@ -124,9 +129,9 @@ export const LOJAS: Record<string, OndeComprar> = {
   },
   C130: {
     ofertas: [
-      americanas("Bíblia em Quadrinhos, capa dura", "livro-pro-games---biblia-em-quadrinhos", "R$ 29,99", "Retirada em até 2 horas: Gama Industrial e Taguatinga Shopping"),
+      americanas("Bíblia em Quadrinhos, capa dura", "livro-pro-games---biblia-em-quadrinhos", "R$ 29,99", "Retirada na loja: Gama Industrial e Taguatinga Shopping"),
       MALETA_BIBLICA,
-      americanas("Bíblia Thomas Nelson para crianças", "livro-biblia-thomas-nelson-para-criancas", "R$ 49,99", "Retirada em até 2 horas: Santa Maria Shopping e Shopping Sul (Valparaíso)"),
+      americanas("Bíblia Thomas Nelson para crianças", "livro-biblia-thomas-nelson-para-criancas", "R$ 49,99", "Retirada na loja: Santa Maria Shopping e Shopping Sul (Valparaíso)"),
     ],
     dica: "Ele não pediu brinquedo, só o amor de Jesus. A Bíblia infantil é uma sugestão da equipe.",
   },
@@ -137,4 +142,45 @@ export const LOJAS: Record<string, OndeComprar> = {
       riHappy("Homem-Aranha Vingadores, 24 cm", "figura-de-acao-24-cm-disney-marvel-avenges-homem-aranha-hasbro", "R$ 45,99", "Conjunto Nacional e Boulevard"),
     ],
   },
+  C133: {
+    ofertas: [
+      americanas("Bola de futebol nº 5", "bola-de-futebol-sortida-numero-5-1-unidade-zein-7432265782", "R$ 39,99", "Retirada na loja: Gama Industrial, Novo Gama e Santa Maria Shopping"),
+      riHappy("Bola de futebol Real Madrid nº 5", "bola-de-futebol-real-madrid-tamanho-5-maccabi", "R$ 67,99", "Taguatinga Shopping, ParkShopping, Conjunto Nacional e Brasília Shopping"),
+      centauro("Bola de futebol de campo", "bola-de-futebol-campo"),
+    ],
+  },
+  C134: {
+    ofertas: [
+      americanas("Casaco de moletom azul-marinho, tamanho 10", "casaco-moletom-infantil-inf23-b--az-mrnh-10", "R$ 39,99", "Retirada na loja: Águas Claras Shopping, Ceilândia Centro e Pátio Brasil"),
+      americanas("Tiara de flores", "tiara-flores-sortido-fst", "R$ 9,99", "Retirada na loja: Gama Industrial, Santa Maria Shopping e Shopping Sul (Valparaíso)"),
+      americanas("Xuxinhas de tecido, 2 unidades", "scrunchie-elastico-para-cabelo-eleganza-com-2-unidades-", "R$ 6,99", "Retirada na loja: Novo Gama e Santa Maria Shopping"),
+    ],
+    dica: "O casaco pode ser azul ou preto. A cartinha não diz o tamanho: confirme com a equipe antes de comprar.",
+  },
+  C135: { ofertas: [BOMBOM, FERRERO], dica: DICA_GEL },
+  C136: {
+    ofertas: [
+      americanas("Boneca Moana Mini My Size, 55 cm", "boneca-moana-mini-my-size-55-cm-1746---baby-brink", "R$ 199,99", "Retirada na loja: Shopping Sul (Valparaíso), Taguatinga Shopping e Conjunto Nacional"),
+      americanas("Boneca Rapunzel Mini My Size", "boneca-rapunzel-mini-my-size", "R$ 199,99", "Retirada na loja: Taguatinga Shopping, JK Shopping, Brasília Shopping e Conjunto Nacional"),
+      riHappy("Boneca Cinderela Mini My Size", "boneca-articulada-disney-princesas-mini-my-size-cinderela-novabrink", "R$ 188,99", "Conjunto Nacional e Boulevard"),
+    ],
+    dica: "Ela tem 2 anos: confira na caixa a idade indicada e se há peças pequenas.",
+  },
+  C137: {
+    ofertas: [
+      americanas("Caminhão cegonheira Voyager, 54 cm, com 4 carros", "cegonheira-voyager-54cm-roma-sortido-59011602", "R$ 79,99", "Retirada na loja: Gama Industrial e Shopping Sul (Valparaíso)"),
+      americanas("Caminhão cegonheira Max-Fort, com 4 carrinhos", "caminhao-cegonheira-max-fort-magnum-com-4-carrinhos-homeplay-21143596", "R$ 49,99", "Retirada na loja: Gama Industrial, Santa Maria Shopping e Shopping Sul (Valparaíso)"),
+      FEIRA,
+    ],
+    dica: "São dois presentes: a carreta cegonha e o tênis de rodinha 30/31. As cegonheiras da Americanas não têm controle remoto. Para a de controle e para o tênis, tente a Feira dos Importados.",
+  },
+  C138: {
+    ofertas: [
+      americanas("Carrinho de controle remoto Homem-Aranha", "carrinho-de-controle-remoto-web-storm-3-funcoes-homem-aranha-5853-candide-2091890984", "R$ 79,99", "Retirada na loja: Gama Industrial, Samambaia e Águas Claras Shopping"),
+      riHappy("Carrinho de controle remoto Sonic", "carrinho-com-controle-remoto-sonic-autoracing-candide", "R$ 78,99", "Taguatinga Shopping, ParkShopping, Conjunto Nacional, Brasília Shopping e Boulevard"),
+      BOMBOM,
+    ],
+    dica: "Confira na caixa se o carrinho precisa de pilhas e, se puder, mande junto.",
+  },
+  C139: { ofertas: [], dica: DICA_GEL },
 };
