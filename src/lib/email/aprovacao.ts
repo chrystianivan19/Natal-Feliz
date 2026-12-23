@@ -1,6 +1,7 @@
 import type { DadosAprovacao } from "@/lib/adocao/whatsapp";
 import { primeiroNomeDe } from "@/lib/adocao/whatsapp";
 import type { PontoEntrega } from "@/lib/dados/conteudo";
+import { PRAZO_ENTREGA } from "@/lib/prazo";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -22,7 +23,7 @@ export function montarEmailAprovacao(a: DadosAprovacao, pontos: PontoEntrega[]) 
     `Pedido: ${a.pedido}`,
     ...tamanhos,
     "",
-    `Escreva o código ${a.codigo} no pacote e entregue até 23/12 num destes pontos:`,
+    `Escreva o código ${a.codigo} no pacote e entregue até ${PRAZO_ENTREGA} num destes pontos:`,
     ...linhasPontos,
     "",
     "Dúvidas? Responda este e-mail ou veja natalfeliz2026.vercel.app/entrega.",
@@ -40,7 +41,7 @@ export function montarEmailAprovacao(a: DadosAprovacao, pontos: PontoEntrega[]) 
 <tr><td><strong>Pedido:</strong> ${esc(a.pedido)}</td></tr>
 ${tamanhos.map((t) => `<tr><td>${esc(t)}</td></tr>`).join("")}
 </table>
-<p>Escreva o código <strong>${esc(a.codigo)}</strong> no pacote e entregue até <strong>23/12</strong>:</p>
+<p>Escreva o código <strong>${esc(a.codigo)}</strong> no pacote e entregue até <strong>${PRAZO_ENTREGA}</strong>:</p>
 <ul>${pontos.length ? pontos.map((p) => `<li><strong>${esc(p.nome)}</strong>: ${esc(p.endereco)}${p.horario ? ` (${esc(p.horario)})` : ""} · <a href="${esc(p.mapsUrl)}">Ver no mapa</a></li>`).join("") : "<li>Os pontos de entrega serão divulgados em breve no site.</li>"}</ul>
 <p>Dúvidas? Responda este e-mail.</p>
 <p style="color:#5c5248">Equipe Natal Feliz · Gama-DF</p>

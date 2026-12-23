@@ -46,7 +46,7 @@ export async function obterPrazoEntrega(): Promise<string> {
   cacheLife("hours");
   cacheTag("config");
   const { data } = await createPublicClient().from("configuracoes_publicas").select("prazo_entrega").maybeSingle();
-  return data?.prazo_entrega ?? "2026-12-23";
+  return data?.prazo_entrega ?? "2026-12-28";
 }
 
 export type Patrocinador = { id: string; nome: string; link: string | null; logoUrl: string | null };
@@ -121,7 +121,7 @@ export async function obterConfiguracoes(): Promise<Configuracoes> {
       : null,
     whatsappContato: c?.whatsapp_contato ?? null,
     eventoDataHora: c?.evento_data_hora ?? "2026-12-29T09:00:00-03:00",
-    prazoEntrega: c?.prazo_entrega ?? "2026-12-23",
+    prazoEntrega: c?.prazo_entrega ?? "2026-12-28",
     videoUrl: c?.video_url ?? null,
     videoCapaUrl: urlImagem("galeria", c?.video_capa_path ?? null),
     bombomValor: Number(c?.bombom_valor ?? 15),

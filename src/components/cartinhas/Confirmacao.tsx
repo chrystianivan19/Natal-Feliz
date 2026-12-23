@@ -1,5 +1,6 @@
 import { CartinhaViva } from "@/components/mascote/CartinhaViva";
 import type { PontoEntrega } from "@/lib/dados/conteudo";
+import { PRAZO_ENTREGA } from "@/lib/prazo";
 
 export function Confirmacao({ codigo, nome, pontos }: { codigo: string; nome: string; pontos: PontoEntrega[] }) {
   return (
@@ -20,7 +21,7 @@ export function Confirmacao({ codigo, nome, pontos }: { codigo: string; nome: st
         <ol className="mt-1 list-decimal space-y-1 pl-5">
           <li>Compre o presente do pedido.</li>
           <li>Escreva o código <strong>{codigo}</strong> no pacote.</li>
-          <li>Marque o dia e o horário da entrega (até <strong>23/12</strong>).</li>
+          <li>Marque o dia e o horário da entrega (até <strong>{PRAZO_ENTREGA}</strong>).</li>
         </ol>
         <a
           href={`/entrega?codigo=${codigo}`}

@@ -22,7 +22,7 @@ describe("linkWhatsappAprovacao", () => {
     const texto = decodeURIComponent(link.split("text=")[1]);
     expect(texto).toContain("Maria");
     expect(texto).toContain("C001");
-    expect(texto).toContain("23/12");
+    expect(texto).toContain("28/12");
   });
 });
 
@@ -30,7 +30,7 @@ describe("montarEmailAprovacao", () => {
   test("assunto e texto com código, pedido, tamanhos, prazo e pontos", () => {
     const e = montarEmailAprovacao(adocao, pontos);
     expect(e.assunto).toBe("Cartinha C001 confirmada · Natal Feliz");
-    for (const trecho of ["C001", "Boneca com acessórios", "Roupa: 8", "Calçado: 30", "23/12", "Igreja Central", "Setor Leste, Gama"]) {
+    for (const trecho of ["C001", "Boneca com acessórios", "Roupa: 8", "Calçado: 30", "28/12", "Igreja Central", "Setor Leste, Gama"]) {
       expect(e.texto).toContain(trecho);
       expect(e.html).toContain(trecho);
     }

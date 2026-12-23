@@ -44,7 +44,7 @@ export default async function PaginaGeral() {
           whatsappContato: c?.whatsapp_contato ? formatarWhatsapp(c.whatsapp_contato) : "",
           eventoData: ev.data,
           eventoHora: ev.hora,
-          prazoEntrega: c?.prazo_entrega ?? "2026-12-23",
+          prazoEntrega: c?.prazo_entrega ?? "2026-12-28",
           videoUrl: c?.video_url ?? "",
           videoCapaUrl: urlImagem("galeria", c?.video_capa_path ?? null),
           bombomValor: String(c?.bombom_valor ?? 15).replace(".", ","),

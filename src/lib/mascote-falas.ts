@@ -1,3 +1,5 @@
+import { PRAZO_ENTREGA } from "@/lib/prazo";
+
 export type Fala = { texto: string; link?: { href: string; rotulo: string } };
 
 const VER: Fala["link"] = { href: "/cartinhas", rotulo: "Ver cartinhas" };
@@ -7,13 +9,13 @@ export function falasDaMascote(caminho: string, faltam: number): Fala[] {
   if (caminho.startsWith("/entrega")) {
     return [
       { texto: "Não esqueça de escrever o código da cartinha no pacote!" },
-      { texto: "Escolha o ponto, o dia e o horário. O prazo é 23/12." },
+      { texto: `Escolha o ponto, o dia e o horário. O prazo é ${PRAZO_ENTREGA}.` },
     ];
   }
   if (faltam <= 0) {
     return [
       { texto: "Todas as cartinhas já têm padrinho. Obrigada!" },
-      { texto: "Já comprou o presente? Marque a entrega até 23/12.", link: { href: "/entrega", rotulo: "Marcar entrega" } },
+      { texto: `Já comprou o presente? Marque a entrega até ${PRAZO_ENTREGA}.`, link: { href: "/entrega", rotulo: "Marcar entrega" } },
     ];
   }
   const chamada = faltam === 1 ? "Falta só 1 cartinha! Me ajuda?" : `Faltam ${faltam} cartinhas! Me ajuda?`;
@@ -31,7 +33,7 @@ export function falasDaMascote(caminho: string, faltam: number): Fala[] {
   }
   return [
     { texto: chamada, link: VER },
-    { texto: "Escolha uma cartinha, compre o presente e entregue até 23/12.", link: VER },
+    { texto: `Escolha uma cartinha, compre o presente e entregue até ${PRAZO_ENTREGA}.`, link: VER },
     { texto: "Me segura e me joga lá para cima! Quero ver uma coisa." },
   ];
 }

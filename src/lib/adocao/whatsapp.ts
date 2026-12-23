@@ -1,3 +1,5 @@
+import { PRAZO_ENTREGA } from "@/lib/prazo";
+
 export type DadosAprovacao = {
   padrinhoNome: string;
   padrinhoWhatsapp: string;
@@ -21,6 +23,6 @@ export function linkWhatsappAprovacao(a: DadosAprovacao) {
     `Oi, ${primeiroNomeDe(a.padrinhoNome)}! Aqui é da equipe do Natal Feliz. ` +
     `Sua adoção da cartinha ${a.codigo} (${a.primeiroNome}) está confirmada. ` +
     `Pedido: ${a.pedido}${tamanhos ? ` (${tamanhos})` : ""}. ` +
-    `Escreva ${a.codigo} no pacote e entregue até 23/12 num ponto de coleta: natalfeliz2026.vercel.app/entrega. Obrigado!`;
+    `Escreva ${a.codigo} no pacote e entregue até ${PRAZO_ENTREGA} num ponto de coleta: natalfeliz2026.vercel.app/entrega. Obrigado!`;
   return `https://wa.me/55${a.padrinhoWhatsapp}?text=${encodeURIComponent(texto)}`;
 }

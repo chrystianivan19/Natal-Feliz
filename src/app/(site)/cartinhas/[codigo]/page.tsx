@@ -11,6 +11,9 @@ import { listarCartinhas, obterCartinha } from "@/lib/dados/cartinhas";
 import { listarPontos } from "@/lib/dados/conteudo";
 import { MUSICAS } from "@/lib/musicas";
 import { MusicaDaCartinha } from "@/components/cartinhas/MusicaDaCartinha";
+import { LOJAS } from "@/lib/lojas";
+import { OndeComprarPresente } from "@/components/cartinhas/OndeComprarPresente";
+import { PRAZO_ENTREGA } from "@/lib/prazo";
 
 type Props = { params: Promise<{ codigo: string }> };
 
@@ -30,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Sem o nome da criança no título compartilhado.
   return {
     title: `Cartinha ${c.codigo}`,
-    description: `Criança de ${c.idade} anos pediu: ${c.pedido}. Apadrinhe e entregue até 23/12.`,
+    description: `Criança de ${c.idade} anos pediu: ${c.pedido}. Apadrinhe e entregue até ${PRAZO_ENTREGA}.`,
   };
 }
 
@@ -39,6 +42,7 @@ export default async function PaginaCartinha({ params }: Props) {
   const [c, pontos] = await Promise.all([obterCartinha(codigo), listarPontos()]);
   if (!c) notFound();
   const musica = MUSICAS[c.codigo];
+  const sugestao = LOJAS[c.codigo];
 
   return (
     <div
@@ -102,6 +106,7 @@ export default async function PaginaCartinha({ params }: Props) {
             </Link>
           </div>
         )}
+        {sugestao && <OndeComprarPresente sugestao={sugestao} />}
       </div>
     </div>
   );

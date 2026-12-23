@@ -1,3 +1,4 @@
+import { PRAZO_ENTREGA } from "@/lib/prazo";
 import type { Metadata, Viewport } from "next";
 import { Caveat, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · NATAL FELIZ",
   },
   description:
-    "Crianças do Gama escreveram cartinhas de Natal. Escolha uma, compre o presente e entregue até 23/12 num ponto de coleta.",
+    `Crianças do Gama escreveram cartinhas de Natal. Escolha uma, compre o presente e entregue até ${PRAZO_ENTREGA} num ponto de coleta.`,
 };
 
 export const viewport: Viewport = {

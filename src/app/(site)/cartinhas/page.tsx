@@ -5,10 +5,11 @@ import { ListaCartas } from "@/components/cartinhas/CardCartinha";
 import { listarCartinhas } from "@/lib/dados/cartinhas";
 import { obterContador } from "@/lib/dados/contador";
 import { filtrarCartinhas } from "@/lib/cartinhas/filtrar";
+import { PRAZO_ENTREGA } from "@/lib/prazo";
 
 export const metadata: Metadata = {
   title: "Apadrinhe uma cartinha",
-  description: "Leia as cartinhas das crianças do Gama e escolha uma para apadrinhar. Entrega do presente até 23/12.",
+  description: `Leia as cartinhas das crianças do Gama e escolha uma para apadrinhar. Entrega do presente até ${PRAZO_ENTREGA}.`,
 };
 
 export default async function PaginaCartinhas() {
@@ -19,7 +20,7 @@ export default async function PaginaCartinhas() {
         <h1 className="text-5xl md:text-7xl">Cartinhas</h1>
         <p className="max-w-prose">
           Escolha uma cartinha, leia com calma e toque em <strong>Quero apadrinhar</strong>. O presente é entregue até
-          23/12 num ponto de coleta.
+          {PRAZO_ENTREGA} num ponto de coleta.
         </p>
       </header>
       <Contador {...contagem} />

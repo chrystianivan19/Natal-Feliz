@@ -5,6 +5,7 @@ import { useActionState, useRef } from "react";
 import { adotar, type EstadoAdocao } from "@/lib/adocao/acoes";
 import type { PontoEntrega } from "@/lib/dados/conteudo";
 import { EVENTO_OBRIGADA } from "@/lib/mascote-falas";
+import { PRAZO_ENTREGA } from "@/lib/prazo";
 import { Confirmacao } from "./Confirmacao";
 
 const MSG = {
@@ -114,7 +115,7 @@ export function FormAdocao({ codigo, nome, pontos, disponivel }: { codigo: strin
                     aria-describedby={erros.compromisso ? "compromisso-erro" : undefined}
                     className="mt-1 size-6 shrink-0 accent-pinheiro"
                   />
-                  <span>Me comprometo a entregar o presente até 23/12 em um dos pontos de coleta.</span>
+                  <span>Me comprometo a entregar o presente até {PRAZO_ENTREGA} em um dos pontos de coleta.</span>
                 </label>
                 {erros.compromisso && <p id="compromisso-erro" className="text-sm font-semibold text-vermelho">{erros.compromisso}</p>}
               </div>
