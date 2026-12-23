@@ -96,7 +96,7 @@ export const LOJAS: Record<string, OndeComprar> = {
     ofertas: [
       americanas("Barbie Fashion", "boneca-barbie-fashion-t7439-sortida-106458722", "R$ 29,99", GAMA_INDUSTRIAL),
       americanas("Barbie Sereia Dreamtopia", "barbie-sereia-mattel-5877505030", "R$ 44,99", GAMA),
-      centauro("Tênis feminino", "tenis-feminino-36"),
+      centauro("Tênis feminino", "tenis-feminino"),
     ],
     dica: "São três presentes: a Barbie, a calça tamanho 14 e o tênis 36. A calça é mais fácil de achar nas lojas de roupa do Gama.",
   },
