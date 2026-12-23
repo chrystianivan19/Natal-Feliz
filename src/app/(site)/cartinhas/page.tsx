@@ -20,7 +20,7 @@ export default async function PaginaCartinhas() {
         <h1 className="text-5xl md:text-7xl">Cartinhas</h1>
         <p className="max-w-prose">
           Escolha uma cartinha, leia com calma e toque em <strong>Quero apadrinhar</strong>. O presente é entregue até
-          {PRAZO_ENTREGA} num ponto de coleta.
+          {" "}{PRAZO_ENTREGA} num ponto de coleta.
         </p>
       </header>
       <Contador {...contagem} />
