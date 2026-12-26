@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 test.describe("acesso ao painel", () => {
   test.skip(({ isMobile }) => !isMobile, "só no projeto mobile");
 
-  for (const rota of ["/painel", "/painel/padrinhos", "/painel/cartinhas", "/painel/importar", "/painel/conteudo/pix"]) {
+  for (const rota of ["/painel", "/painel/padrinhos", "/painel/entregues", "/painel/cartinhas", "/painel/importar", "/painel/conteudo/pix"]) {
     test(`anônimo em ${rota} vai para o login`, async ({ page }) => {
       await page.goto(rota);
       await expect(page).toHaveURL(/\/painel\/login/);

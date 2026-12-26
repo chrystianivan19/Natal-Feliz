@@ -71,8 +71,10 @@ export type Database = {
           decidido_em: string | null;
           decidido_por: string | null;
           ip_hash: string | null;
+          entregue_em: string | null;
+          entregue_por: string | null;
         },
-        "id" | "status" | "criado_em" | "expira_em" | "decidido_em" | "decidido_por" | "ip_hash",
+        "id" | "status" | "criado_em" | "expira_em" | "decidido_em" | "decidido_por" | "ip_hash" | "entregue_em" | "entregue_por",
         [
           { foreignKeyName: "adocoes_cartinha_id_fkey"; columns: ["cartinha_id"]; isOneToOne: false; referencedRelation: "cartinhas"; referencedColumns: ["id"] },
         ]
@@ -144,6 +146,7 @@ export type Database = {
         Returns: string;
       };
       decidir_adocao: { Args: { p_adocao_id: string; p_acao: string }; Returns: string };
+      marcar_entrega: { Args: { p_adocao_id: string; p_entregue: boolean }; Returns: string };
       expirar_pendentes: { Args: never; Returns: number };
       reservar_entrega: {
         Args: { p_codigo: string; p_whatsapp: string; p_ponto: string; p_dia: string; p_hora: number; p_ip_hash: string };

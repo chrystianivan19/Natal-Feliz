@@ -11,6 +11,9 @@ const ACAO: Record<string, string> = {
   aprovada: "Aprovada",
   recusada: "Recusada",
   cancelada: "Cancelada",
+  entrega_agendada: "Entrega agendada",
+  presente_entregue: "Presente entregue",
+  entrega_desmarcada: "Entrega desmarcada",
   expirada: "Expirou (24 h sem resposta)",
 };
 
